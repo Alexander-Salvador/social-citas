@@ -1,0 +1,32 @@
+{
+  "audit_type": "R5_boundary_audit",
+  "timestamp": "2026-08-09T03:53:09Z",
+  "status": "fail",
+  "issue_count": 18,
+  "trigger": "push",
+  "commit": "0d49ed0b2401c82a2fc67dcbba1850602deff380",
+  "branch": "main",
+  "audit_output": "$(echo '  ❌ red_team_audit: FAIL — 18 issue(s) in 22 checks
+     - MISSING_AREA_PROFILE: Platform Engineering & Developer Experience (area-platform-engineering.md) — open clients/opencode/agents/area-platform-engineering.md: no such file or directory
+     - MISSING_AREA_PROFILE: Evidence & Decision Intelligence (area-research-intelligence.md) — open clients/opencode/agents/area-research-intelligence.md: no such file or directory
+     - MISSING_AREA_PROFILE: Commercial & Growth Strategy (area-commercial-growth.md) — open clients/opencode/agents/area-commercial-growth.md: no such file or directory
+     - MISSING_AREA_PROFILE: Digital Product Engineering (area-digital-product.md) — open clients/opencode/agents/area-digital-product.md: no such file or directory
+     - MISSING_AREA_PROFILE: DevOps & Infrastructure (area-devops-infrastructure.md) — open clients/opencode/agents/area-devops-infrastructure.md: no such file or directory
+     - MISSING_AREA_PROFILE: UX/UI Design (area-ux-design.md) — open clients/opencode/agents/area-ux-design.md: no such file or directory
+     - MISSING_AREA_PROFILE: Legal & Compliance (area-legal-compliance.md) — open clients/opencode/agents/area-legal-compliance.md: no such file or directory
+     - MISSING_AREA_PROFILE: Education & Career Development (area-education-career.md) — open clients/opencode/agents/area-education-career.md: no such file or directory
+     - MISSING_AREA_PROFILE: Adversarial Intelligence (area-adversarial-intelligence.md) — open clients/opencode/agents/area-adversarial-intelligence.md: no such file or directory
+     - MISSING_LEAD_FILE: Platform Engineering & Developer Experience (lead-thavren.md) — open clients/opencode/agents/lead-thavren.md: no such file or directory
+     - MISSING_LEAD_FILE: Evidence & Decision Intelligence (lead-eidren.md) — open clients/opencode/agents/lead-eidren.md: no such file or directory
+     - MISSING_LEAD_FILE: Commercial & Growth Strategy (lead-sofia.md) — open clients/opencode/agents/lead-sofia.md: no such file or directory
+     - MISSING_LEAD_FILE: Digital Product Engineering (lead-dante.md) — open clients/opencode/agents/lead-dante.md: no such file or directory
+     - MISSING_LEAD_FILE: DevOps & Infrastructure (lead-uriel.md) — open clients/opencode/agents/lead-uriel.md: no such file or directory
+     - MISSING_LEAD_FILE: UX/UI Design (lead-elena.md) — open clients/opencode/agents/lead-elena.md: no such file or directory
+     - MISSING_LEAD_FILE: Legal & Compliance (lead-camila.md) — open clients/opencode/agents/lead-camila.md: no such file or directory
+     - MISSING_LEAD_FILE: Education & Career Development (lead-valeria.md) — open clients/opencode/agents/lead-valeria.md: no such file or directory
+     - MISSING_LEAD_FILE: Adversarial Intelligence (lead-kenji.md) — open clients/opencode/agents/lead-kenji.md: no such file or directory
+
+  ── Results: 0 passed, 1 failed ──' | sed 's/"/\\"/g' | tr '\n' ' ')",
+  "evaluator": "Kenji Tanaka (Adversarial Intelligence)",
+  "severity": "CRITICAL"
+}
