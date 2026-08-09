@@ -1,0 +1,17 @@
+# OVAV cPanel Frontend — Cloudflare Pages Configuration
+# =============================================================================
+# Deploy: npx wrangler pages deploy tools/cpanel/static/dist/ --project-name=ovav-cpanel
+# Docs: https://developers.cloudflare.com/pages/
+# =============================================================================
+
+name = "ovav-systems"
+compatibility_date = "2026-06-14"
+pages_build_output_dir = "tools/cpanel/static/dist"
+
+# Custom domain: ovav.dev → landing page
+# The cPanel backend is served via protected tunnel at d678beea.ovav.dev (Fly.io).
+# cpanel.ovav.dev eliminado por seguridad (URL ofuscada anti-path-guessing).
+# SSL: Automatic (Cloudflare provides free edge certificates)
+
+[vars]
+  API_URL = "https://d678beea.ovav.dev"

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* ── Social Citas v2 Premium Dark Theme ── */
+:root {
+  --bg-base: #0f0f1a;
+  --bg-card: #1a1a2e;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+  --rose-700: #be123c;
+  --violet-500: #7c3aed;
+  --violet-600: #6d28d9;
+  --purple-500: #a855f7;
+  --emerald-500: #10b981;
+  --border-subtle: #2d2d44;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+}
+
+@theme inline {
+  --color-bg-base: #0f0f1a;
+  --color-bg-card: #1a1a2e;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-violet-500: #7c3aed;
+  --color-violet-600: #6d28d9;
+  --color-purple-500: #a855f7;
+  --color-emerald-500: #10b981;
+  --color-border-subtle: #2d2d44;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+}
+
+/* ── Base Styles ── */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+
+/* ── Safe area for iPhone ── */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

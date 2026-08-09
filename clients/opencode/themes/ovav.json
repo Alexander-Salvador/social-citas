@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "ovav_bg": "#242424",
+    "ovav_blue": "#5a7d8a",
+    "ovav_border": "#383838",
+    "ovav_diff_added": "#7eb77f",
+    "ovav_diff_context": "#707070",
+    "ovav_diff_removed": "#d4756b",
+    "ovav_element": "#383838",
+    "ovav_error": "#d4756b",
+    "ovav_green": "#9aaa4a",
+    "ovav_info": "#6d9bc3",
+    "ovav_panel": "#2d2d2d",
+    "ovav_rose": "#c47d8a",
+    "ovav_success": "#7eb77f",
+    "ovav_syn_comment": "#707070",
+    "ovav_syn_function": "#6d9b8e",
+    "ovav_syn_keyword": "#c47d8a",
+    "ovav_syn_string": "#9aaa4a",
+    "ovav_syn_type": "#d4a85c",
+    "ovav_teal": "#6d9b8e",
+    "ovav_text": "#d4d4d4",
+    "ovav_text_muted": "#707070",
+    "ovav_text_secondary": "#a0a0a0",
+    "ovav_warning": "#d4a85c"
+  },
+  "name": "OVAV",
+  "theme": {
+    "accent": {
+      "dark": "ovav_rose",
+      "light": "ovav_rose"
+    },
+    "background": {
+      "dark": "ovav_bg",
+      "light": "ovav_text"
+    },
+    "backgroundElement": {
+      "dark": "ovav_element",
+      "light": "ovav_element"
+    },
+    "backgroundPanel": {
+      "dark": "ovav_panel",
+      "light": "ovav_panel"
+    },
+    "border": {
+      "dark": "ovav_border",
+      "light": "ovav_border"
+    },
+    "borderActive": {
+      "dark": "ovav_teal",
+      "light": "ovav_blue"
+    },
+    "borderSubtle": {
+      "dark": "ovav_element",
+      "light": "ovav_element"
+    },
+    "diffAdded": {
+      "dark": "ovav_diff_added",
+      "light": "ovav_diff_added"
+    },
+    "diffContext": {
+      "dark": "ovav_diff_context",
+      "light": "ovav_diff_context"
+    },
+    "diffHighlightAdded": {
+      "dark": "ovav_diff_added",
+      "light": "ovav_diff_added"
+    },
+    "diffHighlightRemoved": {
+      "dark": "ovav_diff_removed",
+      "light": "ovav_diff_removed"
+    },
+    "diffHunkHeader": {
+      "dark": "ovav_blue",
+      "light": "ovav_blue"
+    },
+    "diffRemoved": {
+      "dark": "ovav_diff_removed",
+      "light": "ovav_diff_removed"
+    },
+    "error": {
+      "dark": "ovav_error",
+      "light": "ovav_error"
+    },
+    "info": {
+      "dark": "ovav_info",
+      "light": "ovav_info"
+    },
+    "primary": {
+      "dark": "ovav_teal",
+      "light": "ovav_blue"
+    },
+    "secondary": {
+      "dark": "ovav_green",
+      "light": "ovav_green"
+    },
+    "success": {
+      "dark": "ovav_success",
+      "light": "ovav_success"
+    },
+    "text": {
+      "dark": "ovav_text",
+      "light": "ovav_bg"
+    },
+    "textMuted": {
+      "dark": "ovav_text_muted",
+      "light": "ovav_text_muted"
+    },
+    "warning": {
+      "dark": "ovav_warning",
+      "light": "ovav_warning"
+    }
+  }
+}

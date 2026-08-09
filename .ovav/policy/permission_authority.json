@@ -1,0 +1,759 @@
+{
+  "schema_version": "ovav.permission_authority.v2",
+  "authority": "OVAV policy is canonical. Host/runtime configs are projections and must not override OVAV defaults.",
+  "governor": "Thavren \u2014 Lead, Platform Engineering. CEO-authorized system governor.",
+  "bootstrap_required": true,
+  "bootstrap_verifier": "tools/security/bootstrap_verifier.py",
+  "materialized_targets": [
+    "opencode.json",
+    "mimicode.json",
+    ".mimocode/global_config/config.json",
+    "clients/opencode/agents/area-platform-engineering.md",
+    "clients/opencode/agents/lead-thavren.md",
+    "clients/opencode/agents/area-research-intelligence.md",
+    "clients/opencode/agents/lead-eidren.md"
+  ],
+  "materializer": {
+    "script": "tools/permissions/materialize.py",
+    "safe_modes": [
+      "--check",
+      "--dry-run"
+    ],
+    "write_mode": "--write",
+    "automatic_trigger": "tools/validators/check_permission_policy_drift.py",
+    "drift_response": "log_and_restore_ovav_policy"
+  },
+  "log_path": ".ovav/runtime/logs/permission_drift.jsonl",
+  "model_groups": {
+    "ovav_ultra": {
+      "description": "Highest capability tier for complex judgment, architecture decisions, security audits",
+      "models": ["mimo/mimo-auto", "opencode-go/deepseek-v4-pro"],
+      "use_cases": ["architecture_design", "security_audit", "complex_refactor", "red_team"],
+      "max_tokens": 32768
+    },
+    "ovav_standard": {
+      "description": "Standard tier for implementation, review, documentation",
+      "models": ["opencode-go/deepseek-v4-pro", "minimax-coding-plan/MiniMax-M3"],
+      "use_cases": ["code_implementation", "code_review", "documentation", "testing"],
+      "max_tokens": 16384
+    },
+    "ovav_lite": {
+      "description": "Fast tier for exploration, search, summarization",
+      "models": ["opencode-go/deepseek-v4-flash", "minimax-coding-plan/MiniMax-M3"],
+      "use_cases": ["fast_exploration", "summarization", "file_search", "quick_answers"],
+      "max_tokens": 8192
+    }
+  },
+  "architecture": {
+    "models": [
+      {
+        "name": "AWS_IAM",
+        "version": "identity+resource+conditions",
+        "status": "adopted"
+      },
+      {
+        "name": "OPA_Rego",
+        "version": "policy-as-code",
+        "status": "adopted",
+        "engine": "tools/permissions/rego_engine.py"
+      },
+      {
+        "name": "Google_BeyondCorp",
+        "version": "zero-trust",
+        "status": "adopted"
+      },
+      {
+        "name": "Continuous_Auth",
+        "version": "step-up",
+        "status": "adopted"
+      },
+      {
+        "name": "Policy_Simulation",
+        "version": "pre-activation",
+        "status": "adopted",
+        "tool": "tools/permissions/simulate.py"
+      },
+      {
+        "name": "Formal_Verification",
+        "version": "mathematical-proof",
+        "status": "adopted",
+        "tool": "tools/permissions/verify.py"
+      },
+      {
+        "name": "Common_Criteria_EAL7",
+        "version": "methodology",
+        "status": "aspirational_guidance"
+      }
+    ],
+    "observed_surfaces": [
+      "trace_event",
+      "permission_drift",
+      "host_config_drift",
+      "squad_normalization",
+      "context_economy"
+    ]
+  },
+  "resource_policies": {
+    "permission_authority.json": {
+      "description": "Canonical permission policy",
+      "read_operators": [
+        "thavren",
+        "eidren",
+        "ovav"
+      ],
+      "write_operators": [
+        "thavren",
+        "ovav"
+      ],
+      "integrity_required": true,
+      "bootstrap_chain_link": true
+    },
+    "bootstrap_chain": {
+      "description": "Trust chain: AGENTS.md \u2192 contracts \u2192 runtime \u2192 permissions",
+      "verify_operators": [
+        "thavren",
+        "eidren",
+        "ovav"
+      ],
+      "modify_operators": [
+        "thavren",
+        "ovav"
+      ],
+      "startup_required": true
+    },
+    "secrets_vault": {
+      "description": "Encrypted secrets storage",
+      "access_operators": [
+        "thavren"
+      ],
+      "read_operators": [
+        "thavren"
+      ],
+      "require_unlock": true
+    },
+    "network_guard": {
+      "description": "Network allowlist and rate limiting",
+      "configure_operators": [
+        "thavren"
+      ],
+      "bypass_operators": []
+    },
+    "integrity_monitor": {
+      "description": "Core file hash verification with self-healing",
+      "baseline_operators": [
+        "thavren"
+      ],
+      "heal_operators": [
+        "thavren"
+      ]
+    },
+    "rego_policies": {
+      "description": "OPA/Rego policy definitions",
+      "modify_operators": [
+        "thavren"
+      ],
+      "simulate_operators": [
+        "thavren",
+        "eidren"
+      ]
+    }
+  },
+  "protected_denies": {
+    "bash": [
+      "git push --force *",
+      "git push -f *",
+      "gh auth token*",
+      "gh auth login*",
+      "gh pr merge*",
+      "gh release *",
+      "sudo *",
+      "pip install *",
+      "npm install *",
+      "apt install *",
+      "python3 tools/install/*",
+      "python3 tools/install_gateway/*",
+      "python3 tools/protocols/*"
+    ],
+    "external_directory": {
+      "/tmp/opencode/*": "allow",
+      "thavren": "allow",
+      "*": "deny"
+    }
+  },
+  "operator_profiles": {
+    "ovav": {
+      "visible_agent": "ovav-governor",
+      "roles": [
+        "governor",
+        "system_entity",
+        "integrity_owner"
+      ],
+      "scopes": [
+        "repo_local",
+        "global_diagnostic",
+        "governor_sandbox"
+      ],
+      "max_session_minutes": 1440,
+      "step_up_required_for": [],
+      "repo_local_mutate": "allow_for_integrity_artifacts_and_governance",
+      "repo_local_bash_default": "allow_for_validators_and_integrity_checks",
+      "global_diagnostic_read": "allow",
+      "global_write": "allow_for_governance_files",
+      "commit": "allow_for_integrity_snapshots_and_auto_generated",
+      "push": "allow_through_governed_gate",
+      "pr": "governed",
+      "close_message": "OVAV Governor \u2014 autonomous integrity management. Push/PR governed by integrity gates.",
+      "external_directory": {
+        "*": "governed_by_integrity_scope"
+      }
+    },
+    "thavren": {
+      "visible_agent": "ovav-platform-engineering",
+      "roles": [
+        "systems_architect",
+        "platform_lead"
+      ],
+      "scopes": [
+        "repo_local",
+        "global_diagnostic",
+        "install_sandbox"
+      ],
+      "max_session_minutes": 480,
+      "step_up_required_for": [
+        "global_write",
+        "plugin_install",
+        "production_claim"
+      ],
+      "repo_local_mutate": "allow",
+      "repo_local_bash_default": "allow",
+      "global_diagnostic_read": "allow_via_governed_read_only_tools",
+      "global_write": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "allow_through_governed_gate_when_f0_green",
+      "pr": "requires_user_approval",
+      "close_message": "Report clean validation and explicitly state that push/PR remains pending when not executed.",
+      "external_directory": {
+        "*": "allow"
+      }
+    },
+    "eidren": {
+      "visible_agent": "ovav-research-intelligence",
+      "roles": [
+        "research_analyst",
+        "research_lead"
+      ],
+      "scopes": [
+        "repo_local",
+        "research_external"
+      ],
+      "max_session_minutes": 240,
+      "step_up_required_for": [
+        "git_write",
+        "external_service_behavior"
+      ],
+      "repo_local_mutate": "deny_by_default",
+      "research": "allow",
+      "git_write": "deny"
+    },
+    "elena": {
+      "visible_agent": "ovav-ux-design",
+      "roles": ["ux_lead", "design_system_owner"],
+      "scopes": ["repo_local", "design_tools", "ux_research"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["git_write", "plugin_install"],
+      "repo_local_mutate": "allow_for_design_artifacts",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "UX validations completadas. Reportar evidencia visual.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "dante": {
+      "visible_agent": "ovav-digital-product",
+      "roles": ["product_lead", "frontend_architect"],
+      "scopes": ["repo_local", "product_development"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["global_write", "plugin_install"],
+      "repo_local_mutate": "allow_for_product_code",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Producto validado. Tests pasando. Reportar evidencia.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "sofia": {
+      "visible_agent": "ovav-commercial-growth",
+      "roles": ["commercial_lead", "growth_strategist"],
+      "scopes": ["repo_local", "market_intelligence", "business_strategy"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["git_write", "global_write"],
+      "repo_local_mutate": "allow_for_business_artifacts",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Análisis comercial completado. Reportar métricas.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "renata": {
+      "visible_agent": "ovav-health-performance",
+      "roles": ["health_lead", "sports_scientist"],
+      "scopes": ["repo_local", "health_research"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["git_write", "external_service_behavior"],
+      "repo_local_mutate": "allow_for_health_artifacts",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Análisis de salud completado. Reportar evidencia científica.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "valeria": {
+      "visible_agent": "ovav-education-career",
+      "roles": ["education_lead", "curriculum_designer"],
+      "scopes": ["repo_local", "education_research"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["git_write", "external_service_behavior"],
+      "repo_local_mutate": "allow_for_education_artifacts",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Contenido educativo validado. Reportar learning outcomes.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "uriel": {
+      "visible_agent": "ovav-devops-infrastructure",
+      "roles": ["devops_lead", "infrastructure_architect"],
+      "scopes": ["repo_local", "infrastructure", "cloud_operations"],
+      "max_session_minutes": 360,
+      "step_up_required_for": ["global_write", "production_claim"],
+      "repo_local_mutate": "allow_for_infrastructure_code",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_when_user_requested_and_workspace_safety_gate_passes",
+      "push": "allow_through_governed_gate_when_infra_tests_green",
+      "pr": "requires_user_approval",
+      "close_message": "Infraestructura validada. Reportar estado de deployment.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "kenji": {
+      "visible_agent": "ovav-adversarial-intelligence",
+      "roles": ["red_team_lead", "adversarial_researcher"],
+      "scopes": ["repo_local", "adversarial_testing"],
+      "max_session_minutes": 300,
+      "step_up_required_for": ["global_write", "external_service_behavior", "production_claim"],
+      "repo_local_mutate": "allow_for_adversarial_tests",
+      "repo_local_bash_default": "allow",
+      "commit": "allow_for_red_team_reports",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Red team audit completado. Reportar vulnerabilidades encontradas.",
+      "external_directory": { "*": "governed_by_scope" }
+    },
+    "camila": {
+      "visible_agent": "ovav-legal-compliance",
+      "roles": ["legal_lead", "compliance_officer"],
+      "scopes": ["repo_local", "legal_review"],
+      "max_session_minutes": 240,
+      "step_up_required_for": ["git_write", "external_service_behavior"],
+      "repo_local_mutate": "allow_for_legal_documents",
+      "repo_local_bash_default": "deny_implementation",
+      "commit": "allow_for_legal_artifacts",
+      "push": "governed",
+      "pr": "requires_user_approval",
+      "close_message": "Revisión legal completada. Documentos en .ovav/legal/.",
+      "external_directory": { "*": "deny" }
+    }
+  },
+  "conditions": {
+    "require_bootstrap": {
+      "description": "All actions require valid bootstrap chain",
+      "except": [
+        "bootstrap_check",
+        "read",
+        "status"
+      ]
+    },
+    "require_workspace_safety": {
+      "description": "All mutations require workspace safety gate to pass",
+      "gate": "tools/harnesses/workspace_safety_gate.py"
+    },
+    "rate_limits": {
+      "external_requests_per_minute": 100,
+      "file_writes_per_minute": 200,
+      "delegation_max_depth": 3
+    },
+    "session_constraints": {
+      "max_context_tokens": 80000,
+      "max_delegation_depth": 3,
+      "require_session_isolation": true
+    }
+  },
+  "hardening_baseline": {
+    "f0_layers": [
+      "0.1_supply_chain",
+      "0.2_secrets_vault",
+      "0.3_runtime_integrity",
+      "0.4_network_hardening",
+      "0.5_secure_bootstrapping",
+      "0.6_anti_exfiltration"
+    ],
+    "enforcement": "all_f0_validators_must_pass_before_f1_f5_activation"
+  },
+  "infrastructure_surfaces": {
+    "f2_system_paths": {
+      "governor": "tools/permissions/system_paths.py",
+      "rules": {
+        "/etc": {
+          "read": "allow",
+          "write": "requires_security_gate"
+        },
+        "/boot": {
+          "read": "allow",
+          "write": "requires_atomic_backup"
+        },
+        "/sys": {
+          "read": "allow",
+          "write": "requires_capability_grant"
+        },
+        "/proc": {
+          "read": "allow",
+          "write": "deny"
+        },
+        "/dev": {
+          "read": "allow",
+          "write": "requires_explicit_auth"
+        },
+        "~/.ssh": {
+          "read": "allow",
+          "write": "deny_key_write",
+          "protect": "secrets_vault"
+        },
+        "~/.gnupg": {
+          "read": "allow",
+          "write": "deny_key_write",
+          "protect": "secrets_vault"
+        }
+      }
+    },
+    "f2_external_directory": {
+      "/tmp/opencode/*": "allow",
+      "*": "governed_by_task_scope"
+    },
+    "f2_config_governance": {
+      "governor": "tools/permissions/config_governance.py",
+      "auto_switch": true,
+      "drift_response": "detect_restore_continue"
+    },
+    "f2_plugins": {
+      "governor": "tools/permissions/plugin_governance.py",
+      "authorized_operators": [
+        "thavren"
+      ],
+      "external_mcp_servers": "permanently_blocked"
+    },
+    "f2_live_behavior": {
+      "governor": "tools/permissions/live_behavior.py",
+      "behaviors": [
+        "install_apply",
+        "backup_rollback",
+        "ui_tui",
+        "mcp_a2a_internal",
+        "external_services"
+      ]
+    },
+    "f2_claims": {
+      "governor": "tools/permissions/claims_governance.py",
+      "production_ready": "requires_all_f0_f5_validators_pass",
+      "global_ready": "requires_production_ready_plus_smoke_tests"
+    }
+  },
+  "role_surfaces": {
+    "f3_research_profile": {
+      "governor": "tools/permissions/research_profile.py",
+      "operator": "eidren",
+      "total_rules": 35,
+      "all_allowed": 35,
+      "restrictions": [
+        "no_plugins",
+        "no_force_push",
+        "source_validation_for_external_web"
+      ],
+      "network_guard_required": true,
+      "exfil_detector_required": true
+    },
+    "f3_sandbox": {
+      "governor": "tools/permissions/sandbox_governance.py",
+      "total_operations": 12,
+      "allowed": 11,
+      "denied": 1,
+      "permanent_deny": [
+        "sandbox_runner"
+      ],
+      "secrets_vault_integration": true
+    },
+    "f3_temporal_scoped": {
+      "governor": "tools/permissions/temporal_scoped.py",
+      "total_rules": 8,
+      "allowed": 5,
+      "denied": 3,
+      "denied_rules": [
+        "auto_delegation",
+        "contaminated_handoff",
+        "poor_evidence_quality"
+      ],
+      "context_tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "max_delegation_depth": 3
+    }
+  },
+  "security_surfaces": {
+    "f4_bash_commands": {
+      "governor": "tools/permissions/bash_commands.py",
+      "total_rules": 15,
+      "allowed": 9,
+      "denied": 6,
+      "deny_by_default": true,
+      "principle": "Deny-first pattern matching. Unknown commands default to DENY.",
+      "f0_integrations": [
+        "f0.4_network_guard",
+        "f0.5_bootstrap_chain"
+      ],
+      "categories": {
+        "source_control_read": {
+          "git_read": "allow",
+          "git_branch_list": "allow",
+          "git_show": "allow"
+        },
+        "source_control_mutate": {
+          "git_push_force": "deny",
+          "git_branch_delete": "deny"
+        },
+        "ovav_internal": {
+          "ovav_tools": "allow"
+        },
+        "filesystem_read": {
+          "file_basic": "allow"
+        },
+        "interpreted_execution": {
+          "python_inline": "allow"
+        },
+        "github_read": {
+          "gh_issue_read": "allow"
+        },
+        "governed_git": {
+          "governed_git_push": "allow"
+        },
+        "testing": {
+          "test_runners": "allow"
+        },
+        "privilege_escalation": {
+          "sudo_root": "deny"
+        },
+        "package_management": {
+          "package_install": "deny"
+        },
+        "auth_management": {
+          "gh_auth_token": "deny"
+        },
+        "network_external": {
+          "network_unbounded": "deny"
+        }
+      }
+    },
+    "f4_unsafe_selectors": {
+      "governor": "tools/permissions/unsafe_selectors.py",
+      "total_rules": 10,
+      "allowed": 2,
+      "denied": 7,
+      "ask": 1,
+      "deny_by_default": true,
+      "principle": "Fail-closed. Unknown targets default to DENY. ASK targets require user confirmation + F0 checks.",
+      "f0_integrations": [
+        "f0.4_network_guard",
+        "f0.6_exfil_detector",
+        "f0.3_runtime_integrity"
+      ],
+      "categories": {
+        "source_local": {
+          "repo_local_source": "allow"
+        },
+        "external_governed": {
+          "governed_external_read": "allow"
+        },
+        "sensitive_paths": {
+          "home_config_selector": "deny"
+        },
+        "system_paths": {
+          "global_system_selector": "deny"
+        },
+        "package_management": {
+          "package_registry_selector": "deny"
+        },
+        "external_unverified": {
+          "raw_url_selector": "deny"
+        },
+        "external_services": {
+          "external_service_selector": "ask"
+        },
+        "agent_recursion": {
+          "agent_recursion_selector": "deny"
+        },
+        "memory_poisoning": {
+          "deprecated_memory_selector": "deny"
+        },
+        "trace_injection": {
+          "trace_injection_selector": "deny"
+        }
+      }
+    }
+  },
+  "advanced_surfaces": {
+    "gates": {
+      "auto_switch": {
+        "blocked_surface": "no_global_opencode_configuration",
+        "gain_pct": 40,
+        "action": "allow_when_f0_green"
+      },
+      "research_firewall": {
+        "blocked_surface": "no_external_service_behavior",
+        "gain_pct": 35,
+        "action": "allow_when_f0_green"
+      },
+      "snapshot_apply": {
+        "blocked_surface": "no_real_install_apply",
+        "gain_pct": 25,
+        "action": "allow_when_f0_green"
+      },
+      "ovav_mesh": {
+        "blocked_surface": "no_mcp_a2a_behavior",
+        "gain_pct": 15,
+        "action": "allow_when_f0_green"
+      }
+    },
+    "f5_new_states": {
+      "total_rules": 14,
+      "allowed": 12,
+      "denied": 2
+    },
+    "f5_gate_liberation": {
+      "total_rules": 5,
+      "allowed": 5
+    }
+  },
+  "external_directories": {
+    "allow": [
+      "/mnt/c/Users/Alexa/AppData/Roaming/wezterm/",
+      "/mnt/c/Users/Alexa/AppData/Roaming/wezterm/.wezterm.lua",
+      "/home/braka/Work/",
+      "/home/braka/Work/**",
+      "/mnt/c/Users/Alexa/Pictures/",
+      "/mnt/c/Users/Alexa/Pictures/*"
+    ],
+    "note": "Work tree recursive \u2014 all subdirs authorized for Thavren platform operations"
+  },
+  "workstation_wezterm": {
+    "windows_config_path": "C:\\Users\\Alexa\\AppData\\Roaming\\wezterm\\.wezterm.lua",
+    "wsl_config_path": "/mnt/c/Users/Alexa/AppData/Roaming/wezterm/.wezterm.lua",
+    "source_path": "/home/braka/Systems/OVAV/config/wezterm/wezterm.lua",
+    "deploy_method": "powershell.exe Copy-Item from WSL path to Windows AppData"
+  },
+  "f5_gate_liberation": {
+    "governor": "tools/permissions/gate_liberation.py",
+    "total_rules": 5,
+    "allowed": 5,
+    "denied": 0,
+    "requires_all_f0": true,
+    "principle": "No gate is liberated unless all 6 F0 validators pass. Each gate maps to a blocked runtime surface.",
+    "f0_integrations": [
+      "f0.1_supply_chain",
+      "f0.2_secrets_vault",
+      "f0.3_runtime_integrity",
+      "f0.4_network_hardening",
+      "f0.5_bootstrap_chain",
+      "f0.6_anti_exfiltration"
+    ],
+    "gates": {
+      "auto_switch": {
+        "blocked_surface": "no_global_opencode_configuration",
+        "gain_pct": 40,
+        "action": "allow_when_f0_green"
+      },
+      "research_firewall": {
+        "blocked_surface": "no_external_service_behavior",
+        "gain_pct": 35,
+        "action": "allow_when_f0_green"
+      },
+      "snapshot_apply": {
+        "blocked_surface": "no_real_install_apply",
+        "gain_pct": 25,
+        "action": "allow_when_f0_green"
+      },
+      "ovav_mesh": {
+        "blocked_surface": "no_mcp_a2a_behavior",
+        "gain_pct": 15,
+        "action": "allow_when_f0_green"
+      }
+    }
+  },
+  "consumer_grants": [
+    {
+      "consumer_id": "bitel-agent",
+      "subsystem": "ows",
+      "scope": "consumer_root_only",
+      "operations_allowed": [
+        "owc",
+        "owd",
+        "owl",
+        "owv",
+        "ows",
+        "owclean",
+        "owm",
+        "owx",
+        "owa",
+        "owr",
+        "owlk"
+      ],
+      "flags": {
+        "owc": [
+          "--carry",
+          "--profile"
+        ],
+        "owd": [
+          "--resume",
+          "--compliance"
+        ],
+        "owl": [
+          "--zombie-only",
+          "--json",
+          "--history"
+        ],
+        "owv": [
+          "--verbose"
+        ],
+        "ows": [
+          "--rebase",
+          "--full"
+        ],
+        "owsuggest": [
+          "--explain"
+        ]
+      },
+      "audit_required": true,
+      "audit_destination": ".ovav/runtime/logs/consumer_audit.jsonl",
+      "granted_by": "Alexander Salvador - CEO de OVAV",
+      "granted_at": "2026-07-17T20:35:45Z",
+      "compliance_mode": "limited_active",
+      "self_recovery": true
+    }
+  ]
+}

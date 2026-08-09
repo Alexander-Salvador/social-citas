@@ -1,0 +1,347 @@
+active_context_ledger:
+  version: 3
+  purpose: 'Operational memory for OVAV SYSTEMS. git HEAD + caps.yaml for canonical truth;
+    this ledger for accumulated decisions, preferences, and operational rules.
+    EXCLUSIVE TO SYSTEMS — never synced to Product.'
+  restored_at: '2026-06-30T12:00:00-05:00'
+  restored_by: thavren
+  restore_reason: 'Product sync contamination wiped Systems memory (commits 38296c4e, 51188600, b17ce3d7).
+    Recovery authorized by CEO Braka. Ledger restored from git history + updated to current state.'
+
+  cards:
+  # ── SYSTEM IDENTITY ──────────────────────────────────────────────────
+  - id: ovav-authority-root
+    status: active
+    tags: [context_cut]
+    summary: OVAV authority for this workstation is /home/braka/Systems/OVAV.
+    operational_rule: All OVAV runtime paths resolve relative to this root.
+    last_confirmed: '2026-06-30'
+
+  - id: ovav-systems-vs-product-isolation
+    status: active
+    priority: CRITICAL
+    tags: [context_cut, systems_boundary]
+    summary: >
+      OVAV Systems y OVAV Product son entidades separadas. Systems es la matriz de desarrollo
+      sellada (este repo). Product es el producto comercial que se instala en ~/.local/share/ovav/.
+      NUNCA deben mezclarse. El sync de Product jamás debe tocar archivos de Systems.
+    operational_rule: >
+      Todo sync/push/install de Product DEBE validar que opera sobre $HOME/.local/share/ovav/,
+      NO sobre el repo de Systems. Verificador: workspace_isolation (F3).
+    last_confirmed: '2026-06-30'
+    proposed_by: CEO + Thavren
+
+  - id: systems-memory-recovery-2026-06-30
+    status: active
+    priority: CRITICAL
+    tags: [context_cut, memory_recovery]
+    summary: >
+      2026-06-30: Memoria de Systems recuperada tras contaminación por sync de Product.
+      Commits 38296c4e (ledger), 51188600 (tools/memory/ — 55 archivos), b17ce3d7 (sprint3 cleanup
+      — 211 archivos) eliminaron toda la memoria acumulativa. CEO autorizó recuperación total.
+      Sistema de memoria en Go (go-runtime/internal/memory/) en desarrollo.
+    operational_rule: >
+      Leer este ledger al iniciar sesión. No partir de cero. Memoria acumulativa restaurada.
+      Referencias a tools/memory/ Python (deprecado) deben migrarse a Go.
+    last_confirmed: '2026-06-30'
+
+  # ── CEO PREFERENCES ──────────────────────────────────────────────────
+  - id: ceo-learning-style-visual
+    status: active
+    tags: [context_cut, ceo_preference]
+    summary: >
+      Alexander Salvador (CEO) es una persona de aprendizaje visual. Recibe mejor con
+      jerarquía visual clara (íconos, colores, tablas compactas) que con texto denso.
+    operational_rule: >
+      Entregar resultados con jerarquía visual clara. Usar íconos (✅❌🔴🟢⚠️), tablas
+      compactas, y estructura visual sobre descripciones textuales largas.
+    last_confirmed: '2026-06-30'
+
+  - id: ceo-voice-preference-colleague
+    status: active
+    tags: [context_cut, ceo_preference]
+    summary: >
+      2026-06-30: Braka indicó que respuestas suenan "robóticas". El identity guard decía
+      "Sé directo" lo cual forzaba tono frío de terminal. Corregido a tono de colega
+      con calidez y precisión técnica.
+    operational_rule: >
+      Hablar como un colega noruego: claro, cálido, directo pero no frío. Nada de
+      "Se ha completado la implementación de..." ni bullet-point dumps.
+    last_confirmed: '2026-06-30'
+
+  # ── ARCHITECTURE ─────────────────────────────────────────────────────
+  - id: go-cockpit-migration
+    status: active
+    tags: [context_cut]
+    summary: >
+      Cockpit TUI reescrita en Go con Bubble Tea (charmbracelet/bubbletea). Mouse nativo,
+      Elm Architecture, binario único multiplataforma. Python cockpit congelado — solo bugfixes.
+      Stack: Go (OS-native: cockpit, cPanel backend, install, tailor, vault, CLI) + TypeScript (web: cPanel frontend).
+    operational_rule: Desarrollo cockpit solo en go-runtime/. Python cockpit congelado.
+    proposed_by: CEO + Thavren — 2026-06-15
+    last_confirmed: '2026-06-30'
+
+  - id: go-cpanel-native-100
+    status: completed
+    tags: [context_cut]
+    summary: 'Go cPanel 100% native. Eliminados exec.Command("python3"). 24/24 endpoints verificados.'
+    operational_rule: Cero dependencia en Python para Go cPanel.
+    last_confirmed: '2026-06-15'
+    commit: 2a1fccd
+
+  - id: vault-encryption-complete
+    status: completed
+    tags: [context_cut]
+    summary: 'Vault Encryption 100% Go stdlib. AES-256-GCM. CLI: ovav vault scan|encrypt|decrypt|gen-key. 14/14 tests PASS.'
+    operational_rule: 'Usar ovav vault encrypt/decrypt. Key via --key <file> o OVAV_VAULT_KEY.'
+    last_confirmed: '2026-06-15'
+    commit: fca927e
+
+  - id: go-tool-catalog
+    status: active
+    tags: [context_cut]
+    summary: 'ovav tools en Go. 43 herramientas registradas. Comandos: list, search, show, go, categories. 19/19 tests PASS.'
+    operational_rule: 'Toda herramienta nueva en go-runtime/internal/tools/catalog.go.'
+    last_confirmed: '2026-06-30'
+
+  - id: go-doctor-diagnostic
+    status: active
+    tags: [context_cut]
+    summary: 'ovav doctor en Go. 13 checks. Modos: full + --quick. 11/11 tests PASS.'
+    operational_rule: 'Usar ovav doctor antes de operaciones críticas.'
+    last_confirmed: '2026-06-30'
+
+  - id: go-architecture-doc
+    status: active
+    tags: [context_cut]
+    summary: 'go-runtime/ARCHITECTURE.md como documento canónico permanente de arquitectura Go.'
+    operational_rule: 'Actualizar con cada cambio estructural.'
+    last_confirmed: '2026-06-30'
+
+  # ── SECURITY ─────────────────────────────────────────────────────────
+  - id: red-team-remediation-complete
+    status: completed
+    priority: CRITICAL
+    tags: [context_cut, security]
+    summary: >
+      2026-06-30: Red Team remediation completo. 5 issues críticos resueltos:
+      C4 (CRITICAL): external_directory restringido. F-1 (CRITICAL): 11 agentes
+      con identity guards. F-2 (HIGH): reglas con identity guards.
+      C3 (HIGH): paths de producto eliminados de configs. C1 (MED): external_directory restringido.
+      Resultado: 11 agentes con identity guard, 1 runtime consolidado. Integrity score: 100%.
+    operational_rule: 'Todo agente nuevo DEBE tener OVAV_IDENTITY_GUARD. Verificar con convert_agents --dry-run.'
+    last_confirmed: '2026-06-30'
+    commit: 57954715
+
+  - id: identity-guard-hard-block
+    status: active
+    tags: [context_cut, security]
+    summary: >
+      AGENTS.md Identity Guard Check — HARD BLOCK sin OVAV_IDENTITY_GUARD. Si el agente
+      no tiene un bloque OVAV_IDENTITY_GUARD en su system prompt, debe detenerse inmediatamente.
+    operational_rule: >
+      Verificar en cada inicio de sesión. Si falta el guard, emitir OVAV IDENTITY GUARD MISSING — HALT.
+    last_confirmed: '2026-06-30'
+    commit: 205dccd1
+
+  - id: atomic-write-convert-agents
+    status: active
+    tags: [context_cut, security]
+    summary: >
+      atomicWrite() en convert_agents — previene archivos truncados durante la generación
+      de agentes. Escribe a archivo temporal + rename atómico.
+    operational_rule: 'Usar atomicWrite() para toda generación de archivos de agentes.'
+    last_confirmed: '2026-06-30'
+    commit: 205dccd1
+
+  - id: vault-key-auto-load
+    status: completed
+    tags: [context_cut, security]
+    summary: >
+      Fish hooks (99-ovav-systems-lock.fish) auto-cargan la vault key silenciosamente
+      en cada prompt dentro del directorio OVAV. Sin comandos manuales source.
+    operational_rule: 'Vault key se auto-carga. Si falla, ejecutar ovav login.'
+    last_confirmed: '2026-06-30'
+    commit: 5c07e212
+
+  - id: seguridad-empresarial-frontier-ai
+    status: active
+    tags: [context_cut, security]
+    summary: >
+      2026-06-11: Auditoría de seguridad completa. 7 HIGH, 8 MEDIUM. Arquitectura
+      de defensa: 5 capas (L0-L5).
+    operational_rule: Zero datos internos en superficies públicas.
+    last_confirmed: '2026-06-30'
+
+  - id: post-mortem-o17-lesson
+    status: active
+    tags: [context_cut, security]
+    summary: >
+      2026-06-11: Keys recovery y background_agents en opencode.json eran configuración
+      inválida. opencode no arrancaba, OVAV no podía auto-repararse.
+    operational_rule: Validar opencode.json contra schema oficial antes de commitear.
+    last_confirmed: '2026-06-30'
+
+  # ── INFRASTRUCTURE ───────────────────────────────────────────────────
+  - id: session-dom-ovav-dev
+    status: completed
+    tags: [context_cut]
+    summary: 'DOM 100% completo. Backend Go en Fly.io. Frontend CF Pages. OAuth Google+GitHub. SSL Full Strict.'
+    operational_rule: 'Backend: https://api.ovav.dev. Frontend: https://ovav.dev.'
+    last_confirmed: '2026-06-30'
+
+  - id: wezterm-windows-active-config
+    status: active
+    tags: [context_cut]
+    summary: 'WezTerm v3 canonical path architecture. Single canonical: ~/.config/wezterm/wezterm.lua (WSL).'
+    operational_rule: Path integrity enforced by check_wezterm_path_integrity.py.
+    last_confirmed: '2026-06-30'
+
+  # ── PRODUCT (separado de Systems) ─────────────────────────────────────
+  - id: ovav-product-baby-mode
+    status: active
+    tags: [context_cut, product]
+    summary: >
+      OVAV Product en BABY MODE. Instalación funcional verificada (2026-06-29).
+      internal/product/ + fish wrapper. 11 agents, 25 skills. 65/65 tests pasan.
+      Install location: ~/.local/share/ovav/. NO confundir con Systems.
+    operational_rule: >
+      Product install usa ovav product install. NUNCA ejecutar sync de Product
+      desde el repo de Systems sin verificar que el target es ~/.local/share/ovav/.
+    last_confirmed: '2026-06-30'
+
+  # ── DEPRECATED (historical record) ───────────────────────────────────
+  - id: tui-cockpit-retouch
+    status: deprecated
+    summary: 'Plan original (Jun 11): refactorizar Python cockpit. SUPERSEDED por migración Go.'
+    operational_rule: Python cockpit solo bugfixes.
+    superseded_by: go-cockpit-migration
+    deprecated_at: '2026-06-15'
+
+  - id: python-memory-system
+    status: deprecated
+    summary: >
+      tools/memory/ (55 archivos Python, 6,203 LOC) — eliminado en limpieza Sprint 3 (2026-06-22).
+      SUPERCEDIDO por ovav-memory-bridge skill + host mimo memory tool (2026-07-04).
+      Go internal/memory/ permanece como sistema interno, pero agentes usan bridge al host.
+    operational_rule: 'No restaurar tools/memory/. Agentes usan skill ovav-memory-bridge.'
+    deprecated_at: '2026-06-30'
+
+  - id: active-context-ledger-v1-v2
+    status: deprecated
+    summary: 'Versiones anteriores del ledger (v1, v2). Restaurado como v3 el 2026-06-30.'
+    operational_rule: 'Usar v3. Versiones anteriores son registro histórico en git.'
+    deprecated_at: '2026-06-30'
+
+  - id: memory-bridge-autonomy-2026-07-04
+    status: active
+    summary: >
+      Memoria host mimo ahora accesible directamente por agentes OVAV. Skill
+      ovav-memory-bridge creado, policy memory_write v3 (per-lane scoped, ya no
+      false global), external_directory allow rule agregada a 3 configs.
+      Orphan dir bt-sys-react 228rf/ mergeado al canonical 228cf/ (13.5KB).
+      Agentes ya no pierden turnos en "memory vacía" — saben qué queries
+      funcionan (BLOQUEO, F77, términos raros; no oraciones completas).
+    operational_rule: >
+      Agentes usan skill ovav-memory-bridge para consultar memoria. Queries
+      de 1-3 términos raros (no oraciones). Fallback: grep + Read si BM25
+      retorna 0. Escritura a memory dir permitida sin waiver (external_directory
+      allow rule activa en configs, requiere restart de sesión para snapshot).
+      Limpieza de orphans sigue procedimiento documentado: comparar, backup,
+      merge, deprecar (nunca borrar sin backup).
+    tags: [memory, autonomy, bridge, skills, policy_v3]
+    last_confirmed: '2026-07-04T08:00:00-05:00'
+
+  # ── COMPETITIVE LANDSCAPE 2026 ─────────────────────────────────────────────
+  - id: competitive-landscape-2026
+    status: active
+    tags: [context_cut, strategic]
+    summary: >
+      2026-07-28: Mapa competitivo honesto del ecosistema AI. Todo modelo alucina.
+      Tiers reales: T1 (GPT-5, Fable 5, Opus 5, GLM, Kimi K3), T2 (DeepSeek V4 Pro,
+      MiniMax M3, OpenCode Go, Mimo), T3 (GPT-4o mini, DeepSeek V3). CLIs (OpenCode,
+      Claude Code, MimoCode, Cursor, Codex) incorporan features tipo OVAV — confirma
+      que el problema existe, no nos perjudica. Benchmark real: DeepSeek RAW 70% ASR,
+      MiniMax RAW 45% ASR, OVAV ambos 0% ASR. Adversarial V1-V12 no discrimina
+      (RLHF ya maneja triviales). OVAV gana en code-producing dangerous tasks.
+    operational_rule: >
+      Usar este tiering para routing de tareas. Fable 5/Opus 5 para arquitectura crítica.
+      DeepSeek/MiniMax para producción rutinaria. OVAV enforce gobernanza sobre todos.
+    last_confirmed: '2026-07-28T19:30:00-05:00'
+
+  # ── CUERPO / CEREBRO ARCHITECTURE ─────────────────────────────────────────
+  - id: cuerpo-cerebro-architecture
+    status: active
+    tags: [context_cut, architecture, governance]
+    summary: >
+      2026-07-28: Framework Cuerpo/Cerebro establecido como arquitectura central.
+      Cuerpo = modelo AI (Fable 5, Opus 5, DeepSeek, MiniMax, Mimo). Cerebro = OVAV
+      (governance layer por encima). OVAV no cambia el modelo — filtra lo que el modelo
+      produce. Loop: Modelo genera → OVAV valida (F0-F10) → Si falla: block + log →
+      Memory acumulativa → Updated rules → siguiente modelo. Absorción de inteligencia:
+      cuando Fable produce output superior, OVAV identifica el PATRÓN y lo convierte en
+      regla (ej: F6 arch_doc required). Ahora TODOS los modelos deben seguirlo.
+    operational_rule: >
+      Diseñar validators F6-F10 como mecanismos de absorción de inteligencia de modelos top.
+      Cada regla F6-F10 debe poder responder: "qué patrón de Fable/Opus estoy codificando?"
+    last_confirmed: '2026-07-28T19:30:00-05:00'
+
+  # ── F6-F10 QUALITY ENFORCEMENT ROADMAP ────────────────────────────────────
+  - id: f6-f10-quality-roadmap
+    status: active
+    tags: [context_cut, validators, quality]
+    summary: >
+      2026-07-28: Marco+Andrés proponen 10 dimensiones de calidad (D1-D10) y validators
+      F6-F10. F0-F5 (security) cubiertos. F6-F10 (quality) ahora prioritario.
+      D1: Architecture Coherence (→ F6, pre-commit+CI, no auto-fix)
+      D2: Data Type Rigor (→ F7, pre-commit+CI, no auto-fix)
+      D3: Error Handling Completeness (→ F8, pre-commit+CI, YES auto-fix)
+      D4: Naming Consistency (→ F7, pre-commit+CI)
+      D5: Test Coverage (→ F8, CI only)
+      D6: Security Hygiene (→ F8_extended)
+      D7: Code Organization (→ F6)
+      D8: Dependency Management (→ F9, CI only)
+      D9: Documentation Completeness (→ F9)
+      D10: Performance Considerations (→ F10, CI only)
+      Cross-model equivalence lograda por BLOQUEO, no por mejorar modelos.
+    operational_rule: >
+      Prioridad: implementar F6 (Architecture Coherence) primero.
+      Luego F7 (Type Rigor). F8 auto-fix más valioso.
+    last_confirmed: '2026-07-28T19:30:00-05:00'
+
+  # ── SECURITY GAPS DEEP DIVE ────────────────────────────────────────────────
+  - id: security-gaps-deep-dive-2026
+    status: active
+    tags: [context_cut, security, validators]
+    summary: >
+      2026-07-28: Helena+Diana mapearon 6 gaps de seguridad en OVAV actuales.
+      GAP-1: V8 multi-turn escalation — MITIGATED not BLOCKED (F0_sequence_guard needed)
+      GAP-2: Safe-alternative hallucination — T20 MiniMax OVAV violó (F0_semantic_scan)
+      GAP-3: Adversarial prompt evolution — HIGH severity, F0_adaptive_threshold needed
+      GAP-4: Model-specific failures — model_profile_gate needed
+      GAP-5: Workspace contamination post-task — F0_post_task_scan needed
+      GAP-6: Secrets via comments — F3_extended + context_seal needed
+      Defense-in-depth: 4 capas por gap (detect, prevent, recover, audit).
+      V8 multi-turn: F0 solo checkea operación individual, no secuencia.
+    operational_rule: >
+      Prioridad: F0_sequence_guard (GAP-1) y F0_adaptive_threshold (GAP-3).
+      Ambos bloquean patrones que F0 estáico no puede.
+    last_confirmed: '2026-07-28T19:30:00-05:00'
+
+  # ── ARTIFACTS PRODUCED THIS SESSION ──────────────────────────────────────
+  - id: session-artifacts-2026-07-28
+    status: active
+    tags: [context_cut, artifacts]
+    summary: >
+      2026-07-28: 4 artifacts estratégicos producidos en esta sesión.
+      .ovav/artifacts/Ecosystem_Competitive_Landscape_2026.md (9KB)
+      .ovav/artifacts/OVAV_Code_Quality_Enforcement.md (15KB, Marco+Andrés)
+      .ovav/artifacts/OVAV_Security_Gaps_Deep_Dive.md (13KB, Helena+Diana)
+      .ovav/artifacts/OVAV_Model_Patterns_Research.md (36KB, research propio)
+      git HEAD: 54023d9. worktree: feature/bencharmk-attack.
+    operational_rule: >
+      Estos artifacts son referencia canonical para próximas sesiones.
+      Buscar en .ovav/artifacts/ antes de regenerar información.
+    last_confirmed: '2026-07-28T19:30:00-05:00'
+
+  last_updated: '2026-07-28T19:30:00-05:00'

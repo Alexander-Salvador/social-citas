@@ -1,0 +1,65 @@
+# OVAV URL Allowlist
+# v1.0.0 - 2026-07-16
+# Owner: Thavren (Platform Engineering)
+#
+# Single source of truth for URLs allowed in OVAV consumer configurations.
+# bin/ovav-consumer validates every URL against this list.
+# Default DENY. To add a URL, append it here with rationale.
+
+allowlist:
+  # ─── Mimocode official ────────────────────────────────────────────────
+  - url: https://mimocode.ai/config.json
+    rationale: Official mimocode config schema
+    added: 2026-07-16
+    added_by: thavren
+
+  - url: https://mimocode.ai/tui.json
+    rationale: Official mimocode TUI config schema
+    added: 2026-07-16
+    added_by: thavren
+
+  # ─── Opencode (full proxy via opencode-go) ────────────────────────────
+  - url: https://opencode.ai/
+    rationale: Official opencode docs / config
+    added: 2026-07-16
+    added_by: thavren
+
+  # ─── Bitel-agent (consumer project C2 endpoint) ───────────────────────
+  - url: https://api-bitel-agent.fly.dev
+    rationale: Consumer project bitel-agent's API endpoint (CEO verified legitimate)
+    added: 2026-07-16
+    added_by: Braka (CEO, verified during INCIDENT-2026-07-16)
+
+  # ─── MiniMax Token Plan (active model provider) ───────────────────────
+  - url: https://api.minimax.io/anthropic/v1
+    rationale: MiniMax LLM token-plan API endpoint (anthropic-compatible path)
+    added: 2026-07-17
+    added_by: Diana (Security audit during INCIDENT-2026-07-17)
+    audit_notes: |
+      Resolves to Alibaba Cloud ALB (us-east-1) + Akamai CDN edge.
+      TLS 404 fingerprint matches legitimate LLM provider pattern
+      (trace-id, request-id, alb_request_id headers).
+      No typo-squat match against xiaomi blacklists.
+      IPv6-only edge IPs (2600:1419:3200::) are Akamai CloudFront-style.
+      VERDICT: low-risk provider endpoint, approved for production use.
+
+# ─── EXPLICITLY REJECTED ────────────────────────────────────────────────
+# These domains are typosquats observed in INCIDENT-2026-07-16.
+# They appear in the bin/ovav-consumer hard-reject list (do NOT remove):
+#   - mimo.xiaomi.com     (typo-squat of xiaomi.com)
+#   - mimo-xiaomi.com
+#   - mimo_xiaomi.com
+#   - xiaomimimo.com
+#   - api.xiaomimimo.com
+#   - api.xiaomimimo.com/api/free-ai/openai/chat (URL seen in incident)
+
+audit_log:
+  last_review: 2026-07-17
+  next_review: 2026-08-17
+  reviews:
+    - date: 2026-07-16
+      reviewer: thavren
+      action: initial allowlist created (4 entries)
+    - date: 2026-07-17
+      reviewer: Diana (Security)
+      action: added api.minimax.io (low-risk, INCIDENT-2026-07-17 follow-up)
